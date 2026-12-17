@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin Direktori UMKM Karangduwet</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="admin"><div class="wrap"><h1>Admin UMKM Karangduwet</h1><a href="index.html" style="color:#fff">Lihat website publik</a></div></header>
+<main class="wrap">
+  <p id="pesan" role="status"></p>
+  <form id="masuk" hidden>
+    <label>Email<input name="email" type="email" required autocomplete="username"></label>
+    <label>Kata sandi<input name="sandi" type="password" required autocomplete="current-password"></label>
+    <button>Masuk</button>
+  </form>
+  <div id="panel" hidden>
+    <div class="aksi"><button id="tambah">Tambah UMKM</button><button id="gantiSandi">Ganti kata sandi</button><button id="keluar">Keluar</button></div>
+    <form id="sandiBaru" hidden>
+      <label>Kata sandi baru<input name="sandi" type="password" minlength="8" required autocomplete="new-password"></label>
+      <button>Simpan kata sandi</button>
+    </form>
+    <form id="formUmkm" hidden>
+      <h2 id="judulForm"></h2>
+      <label>Nama pemilik<input name="pemilik" required></label>
+      <label>Nama usaha<input name="nama_usaha"></label>
+      <label>Jenis usaha<input name="jenis"></label>
+      <label>Kategori<select name="kategori" required><option value="">Pilih kategori</option><option>Kuliner</option><option>Perdagangan</option><option>Jasa</option><option>Kerajinan</option><option>Produksi</option><option>Peternakan</option></select></label>
+      <label>Alamat (dusun, RT/RW)<input name="alamat"></label>
+      <label>Koordinat (lintang,bujur)<input name="koordinat"></label>
+      <button type="button" id="gps">Ambil lokasi GPS saya</button>
+      <label>Tautan Google Maps (opsional)<input name="link_maps" type="url"></label>
+      <label>Foto usaha<input name="foto" type="file" accept="image/*"></label>
+      <label>Status usaha<select name="status_usaha"><option value="">Belum dikonfirmasi</option><option>Aktif</option><option>Tidak aktif</option></select></label>
+      <label>Verifikasi lokasi<select name="terverifikasi"><option value="false">Belum diverifikasi</option><option value="true">Sudah diverifikasi</option></select></label>
+      <label>Publikasi<select name="publikasi"><option value="draft">Draft</option><option value="published">Published</option><option value="hidden">Hidden</option></select></label>
+      <div class="aksi"><button id="simpan">Simpan</button><button type="button" id="batal">Batal</button></div>
+    </form>
+    <p><input id="cariAdmin" type="search" placeholder="Cari pemilik, usaha, jenis, alamat"></p>
+    <div id="list" class="grid"></div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

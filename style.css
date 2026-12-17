@@ -1,0 +1,33 @@
+:root{--tua:#1f4d36;--muda:#cfe5b8;--krem:#f6f0df;--kartu:#fff;--teks:#1d2b22}
+*{box-sizing:border-box}
+body{margin:0;background:var(--krem);color:var(--teks);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Bitter,Georgia,serif;line-height:1.25;margin:0 0 .6rem}
+h1{font-size:clamp(1.8rem,6vw,2.8rem);max-width:18ch}
+.wrap{max-width:1000px;margin:auto;padding:0 16px}
+/* Garis lengkung meniru terasering sawah */
+.hero{color:#fff;padding:40px 0 56px;border-radius:0 0 50% 50%/0 0 28px 28px;
+  background:repeating-radial-gradient(ellipse at 85% 140%,transparent 0 30px,#ffffff14 31px 33px),var(--tua)}
+#cari{width:100%;max-width:560px;padding:14px 18px;font:inherit;border:3px solid var(--muda);border-radius:30px;background:#fff;color:#1d2b22}
+section{margin:32px 0}
+button,.tombol{display:inline-block;font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border:0;border-radius:8px;background:var(--tua);color:#fff;cursor:pointer;text-decoration:none}
+:focus-visible{outline:3px solid #e0a82e;outline-offset:2px}
+.kategori{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kategori button{background:var(--muda);color:#163a28;text-align:left}
+.kategori button.aktif{background:var(--tua);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.kartu{background:var(--kartu);border-radius:12px;border-top:5px solid #6f9e54;padding:16px;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+.kartu p{margin:0}.kartu button{margin-top:auto}
+.label{align-self:flex-start;background:var(--muda);color:#163a28;border-radius:20px;padding:0 10px;font-size:.85rem}
+footer{background:var(--tua);color:#fff;text-align:center;padding:20px}
+dialog{width:min(520px,94vw);max-height:90vh;border:0;border-radius:14px;padding:20px;background:var(--kartu);color:var(--teks);overflow-wrap:anywhere}
+dialog::backdrop{background:#0009}
+dt{font-weight:600;margin-top:8px}dd{margin:0}
+.aksi{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+[hidden]{display:none}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--krem:#121a15;--kartu:#1c2720;--teks:#eef2e6}}
+.foto{width:100%;max-height:220px;object-fit:cover;border-radius:8px}
+form{display:grid;gap:10px;background:var(--kartu);padding:16px;border-radius:12px;margin:16px 0}
+label{display:grid;gap:4px;font-weight:600}
+input,select{width:100%;font:inherit;padding:10px;border:1px solid #8a9a8e;border-radius:8px;background:var(--kartu);color:var(--teks)}
+#cari{background:#fff;color:#1d2b22}
+header.admin{background:var(--tua);color:#fff;padding:16px}

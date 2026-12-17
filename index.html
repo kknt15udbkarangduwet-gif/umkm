@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direktori UMKM Kalurahan Karangduwet</title>
+<meta name="description" content="Temukan UMKM di Kalurahan Karangduwet, Paliyan, Gunungkidul.">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Direktori UMKM Kalurahan Karangduwet</h1>
+    <p>Temukan usaha warga Karangduwet, Kapanewon Paliyan, Kabupaten Gunungkidul, D.I. Yogyakarta.</p>
+    <input id="cari" type="search" placeholder="Cari pemilik, usaha, alamat, atau jenis" aria-label="Cari UMKM">
+    <p><strong id="jumlah">0</strong> UMKM terdata</p>
+  </div>
+</header>
+<main class="wrap">
+  <section id="bagianKategori">
+    <h2>Kategori</h2>
+    <div id="kategori" class="kategori"></div>
+  </section>
+  <section id="bagianTerbaru">
+    <h2>Rekomendasi (dipilih acak)</h2>
+    <div id="terbaru" class="grid"></div>
+  </section>
+  <section>
+    <h2 id="judulDaftar">Semua UMKM</h2>
+    <p id="info" aria-live="polite"></p>
+    <div id="daftar" class="grid"></div>
+    <p><button id="lagi">Tampilkan lebih banyak</button></p>
+  </section>
+</main>
+<footer>Program Kerja KKN · Kalurahan Karangduwet, Paliyan, Gunungkidul · <a href="admin.html" style="color:#fff">Admin</a></footer>
+<dialog id="detail"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
