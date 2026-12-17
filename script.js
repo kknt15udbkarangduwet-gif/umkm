@@ -8,16 +8,50 @@ const isi = v => String(v ?? "").trim() || "Belum tersedia";
 const aman = v => isi(v).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const sama = (a, b) => String(a ?? "").trim().toLowerCase() === b.toLowerCase();
 
+const IKON = { Kuliner:"🍲", Perdagangan:"🛒", Jasa:"🔧", Kerajinan:"🧺", Produksi:"🏭", Peternakan:"🐐" };
+// Mengembalikan [lintang, bujur] hanya jika koordinat valid
+const titik = u => {
+  const m = /^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/.exec(u.koordinat || "");
+  return m && Math.abs(m[1]) <= 90 && Math.abs(m[2]) <= 180 ? [+m[1], +m[2]] : null;
+};
+
 function kartu(u) {
-  const i = DATA_UMKM.indexOf(u);
   return `<article class="kartu">
-    ${foto(u)}<span class="label">${aman(u.kategori)}</span>
-    <h3>${aman(u.namaUsaha || u.jenis)}</h3>
-    <p>Pemilik: ${aman(u.pemilik)}</p>
-    ${u.namaUsaha ? `<p>Jenis usaha: ${aman(u.jenis)}</p>` : ""}
-    <p>Alamat: ${aman(u.alamat)}</p>
-    <button data-id="${i}">Lihat detail</button>
+    <div class="gambar" data-k="${aman(u.kategori)}"><span aria-hidden="true">${IKON[u.kategori] || "🏪"}</span>${u.foto ? `<img src="${aman(u.foto)}" alt="Foto usaha" loading="lazy">` : "<small>Foto belum tersedia</small>"}</div>
+    <div class="isi">
+      <span class="label">${aman(u.kategori)}</span>
+      <h3>${aman(u.namaUsaha || u.jenis)}</h3>
+      <p>${aman(u.pemilik)}<br>${aman(u.alamat)}</p>
+      <p>${u.lokasiTerverifikasi === true ? "✅ Lokasi terverifikasi" : "📍 Lokasi belum diverifikasi"}</p>
+      <button data-id="${DATA_UMKM.indexOf(u)}">Lihat Detail</button>
+    </div>
   </article>`;
+}
+
+function statistik() {
+  $("statistik").innerHTML = [
+    ["🏪", DATA_UMKM.length, "UMKM terdata"],
+    ["🗂️", KATEGORI.filter(k => DATA_UMKM.some(u => sama(u.kategori, k))).length, "Kategori terisi"],
+    ["📍", DATA_UMKM.filter(titik).length, "Memiliki lokasi GPS"],
+    ["✅", DATA_UMKM.filter(u => u.lokasiTerverifikasi === true).length, "Lokasi terverifikasi"]
+  ].map(([i, n, ket]) => `<div><span aria-hidden="true">${i}</span><b>${n}</b>${ket}</div>`).join("");
+}
+
+function peta() {
+  const ada = DATA_UMKM.filter(titik);
+  $("infoPeta").textContent = `${ada.length} UMKM sudah dipetakan, ${DATA_UMKM.length - ada.length} belum dipetakan.`;
+  $("petaKosong").hidden = ada.length > 0;
+  if (!window.L) { $("infoPeta").textContent += " Peta gagal dimuat, periksa internet."; return; }
+  $("peta").hidden = false;
+  const map = L.map("peta", { scrollWheelZoom: false }).setView([-7.99, 110.5], 11); // hanya pandangan awal, bukan lokasi UMKM
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap" }).addTo(map);
+  ada.forEach(u => {
+    const isiPopup = document.createElement("div");
+    isiPopup.innerHTML = `<b>${aman(u.namaUsaha || u.jenis)}</b><br>${aman(u.pemilik)}<br><button>Lihat Detail</button>`;
+    isiPopup.querySelector("button").onclick = () => bukaDetail(u);
+    L.marker(titik(u)).addTo(map).bindPopup(isiPopup);
+  });
+  if (ada.length) map.fitBounds(ada.map(titik), { padding: [30, 30], maxZoom: 16 });
 }
 
 function tampilkan() {
@@ -37,7 +71,7 @@ function tampilkan() {
   $("kategori").innerHTML = KATEGORI.map(k => {
     const n = DATA_UMKM.filter(u => sama(u.kategori, k)).length;
     const aktif = k === kategoriAktif;
-    return `<button data-kat="${k}" class="${aktif ? "aktif" : ""}" aria-pressed="${aktif}">${k} (${n})</button>`;
+    return `<button data-kat="${k}" class="${aktif ? "aktif" : ""}" aria-pressed="${aktif}"><span aria-hidden="true">${IKON[k]}</span>${k}<small>${n} usaha</small></button>`;
   }).join("");
 }
 
@@ -94,9 +128,11 @@ async function mulai() {
         lokasiTerverifikasi: r.terverifikasi, linkMaps: r.link_maps, foto: r.foto_url })));
     } catch (e) { gagal = true; }
   }
-  $("jumlah").textContent = DATA_UMKM.length;
-  $("terbaru").innerHTML = [...DATA_UMKM].sort(() => Math.random() - 0.5).slice(0, 3).map(kartu).join("");
+  statistik();
+  peta();
+  $("terbaru").innerHTML = [...DATA_UMKM].sort(() => Math.random() - 0.5).slice(0, 4).map(kartu).join("");
   tampilkan();
   if (gagal) $("info").textContent = "Data gagal dimuat. Periksa internet, lalu muat ulang halaman.";
 }
 mulai();
+$("cari").addEventListener("keydown", e => { if (e.key === "Enter") { e.target.blur(); $("semua").scrollIntoView(); } });

@@ -4,38 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Direktori UMKM Kalurahan Karangduwet</title>
-<meta name="description" content="Temukan UMKM di Kalurahan Karangduwet, Paliyan, Gunungkidul.">
-<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="Temukan produk, jasa, dan usaha lokal Kalurahan Karangduwet, Paliyan, Gunungkidul.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <h1>Direktori UMKM Kalurahan Karangduwet</h1>
-    <p>Temukan usaha warga Karangduwet, Kapanewon Paliyan, Kabupaten Gunungkidul, D.I. Yogyakarta.</p>
-    <input id="cari" type="search" placeholder="Cari pemilik, usaha, alamat, atau jenis" aria-label="Cari UMKM">
-    <p><strong id="jumlah">0</strong> UMKM terdata</p>
+<p class="cek-css">style.css belum termuat. Buka folder project (bukan satu file) lalu jalankan Live Server.</p>
+<nav><div class="wrap"><a class="merek" href="#beranda"><span>UK</span>UMKM Karangduwet</a>
+  <div class="menu"><a href="#beranda">Beranda</a><a href="#bagianKategori">Kategori</a><a href="#semua">Semua UMKM</a><a href="#bagianPeta">Peta UMKM</a><a class="admin" href="admin.html">Admin</a></div></div></nav>
+<header class="hero" id="beranda"><div class="wrap">
+  <div>
+    <h1>Jelajahi Potensi UMKM Karangduwet</h1>
+    <p>Temukan berbagai produk, kuliner, jasa, dan usaha lokal unggulan masyarakat Karangduwet.</p>
+    <div class="cari-box"><input id="cari" type="search" placeholder="Cari usaha, pemilik, alamat" aria-label="Cari UMKM"><a class="tombol aksen" href="#semua">Jelajahi UMKM</a></div>
   </div>
-</header>
+  <figure>
+    <img src="foto-hero.jpg" alt="Aktivitas usaha kecil di Indonesia" onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Menjemur_Kerupuk_Ikan.jpg?width=1280';document.getElementById('kredit').textContent='Foto ilustrasi dari Indramayu, bukan UMKM Karangduwet. Herusutimbul, CC BY-SA 4.0, Wikimedia Commons'">
+    <figcaption><a id="kredit" href="https://commons.wikimedia.org/wiki/File:Menjemur_Kerupuk_Ikan.jpg"></a></figcaption>
+  </figure>
+</div></header>
+
 <main class="wrap">
+  <div id="statistik" class="statistik"></div>
   <section id="bagianKategori">
-    <h2>Kategori</h2>
+    <h2>Kategori usaha</h2>
     <div id="kategori" class="kategori"></div>
   </section>
   <section id="bagianTerbaru">
-    <h2>Rekomendasi (dipilih acak)</h2>
+    <h2>Rekomendasi untuk Anda</h2>
+    <p>Dipilih secara acak setiap halaman dibuka.</p>
     <div id="terbaru" class="grid"></div>
   </section>
-  <section>
+  <section id="semua">
     <h2 id="judulDaftar">Semua UMKM</h2>
     <p id="info" aria-live="polite"></p>
     <div id="daftar" class="grid"></div>
-    <p><button id="lagi">Tampilkan lebih banyak</button></p>
+    <p class="tengah"><button id="lagi">Tampilkan lebih banyak</button></p>
+  </section>
+  <section id="bagianPeta">
+    <h2>Peta persebaran UMKM</h2>
+    <p id="infoPeta"></p>
+    <div id="peta" hidden></div>
+    <p id="petaKosong" class="kosong" hidden>Belum ada titik UMKM. Penanda muncul setelah admin mengisi koordinat.</p>
   </section>
 </main>
-<footer>Program Kerja KKN · Kalurahan Karangduwet, Paliyan, Gunungkidul · <a href="admin.html" style="color:#fff">Admin</a></footer>
+<footer><div class="wrap">
+  <div><strong>Direktori UMKM Kalurahan Karangduwet</strong><p>Kalurahan Karangduwet, Kapanewon Paliyan, Kabupaten Gunungkidul, D.I. Yogyakarta.</p><p>Direktori ini memperkenalkan potensi ekonomi lokal masyarakat.</p></div>
+  <div><a href="#beranda">Beranda</a><a href="#bagianKategori">Kategori</a><a href="#semua">Semua UMKM</a><a href="#bagianPeta">Peta</a><a href="admin.html">Admin</a></div>
+</div></footer>
 <dialog id="detail"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="config.js"></script>
 <script src="data.js"></script>
 <script src="script.js"></script>
